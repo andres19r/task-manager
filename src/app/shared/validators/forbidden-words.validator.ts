@@ -5,6 +5,8 @@ export function forbiddenWordsValidator(forbiddenWords: string[]): ValidatorFn {
     const value: string = control.value;
     const forbiddendWordsLower = forbiddenWords.map((word) => word.toLowerCase());
 
+    if (!value) return null;
+
     const wordFound = value
       .split(' ')
       .find((word) => forbiddendWordsLower.includes(word.toLowerCase()));

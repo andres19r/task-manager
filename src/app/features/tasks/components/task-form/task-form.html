@@ -1,1 +1,56 @@
-<p>task-form works!</p>
+<form [formGroup]="taskForm" (ngSubmit)="onSubmit()">
+  <mat-form-field>
+    <mat-label>Title</mat-label>
+    <input required matInput formControlName="title" />
+    <mat-error>
+      @let titleControl = taskForm.get('title');
+      @if (titleControl?.hasError('required')) {
+        El título es requerido
+      }
+      @if (titleControl?.hasError('minlength')) {
+        Debe tener más de 3 caracteres
+      }
+      @if (titleControl?.hasError('forbiddenWord')) {
+        El título tiene una palabra prohibida
+      }
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Description</mat-label>
+    <textarea matInput formControlName="description"></textarea>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Priority</mat-label>
+    <mat-select required formControlName="priority">
+      @for (priority of priorityOptions; track priority.value) {
+        <mat-option [value]="priority.value">{{ priority.label }}</mat-option>
+      }
+    </mat-select>
+    <mat-error>
+      @let priorityControl = taskForm.get('priority');
+      @if (priorityControl?.hasError('required')) {
+        La prioridad es requerida
+      }
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Due Date</mat-label>
+    <input matInput required [matDatepicker]="picker" formControlName="dueDate" />
+    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+    <mat-error>
+      @let dueDateControl = taskForm.get('dueDate');
+      @if (dueDateControl?.hasError('required')) {
+        La fecha es requerida
+      }
+      @if (dueDateControl?.hasError('pastDate')) {
+        La fecha no puede ser anterior a hoy
+      }
+    </mat-error>
+  </mat-form-field>
+
+  <button matButton="filled" type="submit" [disabled]="!taskForm.valid">Create</button>
+</form>
