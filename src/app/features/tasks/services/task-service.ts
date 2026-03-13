@@ -1,7 +1,7 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
-import { Task, TaskFilter, TaskPriority } from '../models/task.model';
+import { CreateTaskDto, Task, TaskFilter, TaskPriority } from '../models/task.model';
 import { HttpClient } from '@angular/common/http';
-import { catchError, finalize, tap } from 'rxjs';
+import { catchError, finalize, Observable, of, tap } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -49,7 +49,7 @@ export class TaskService {
     this._priorityFilter.set(newPriority);
   }
 
-  loadTasks() {
+  loadTasks(): void {
     this._loading.set(true);
     this._http
       .get<Task[]>(this._baseUrl)
@@ -65,5 +65,55 @@ export class TaskService {
         finalize(() => this._loading.set(false)),
       )
       .subscribe();
+  }
+
+  createTask(newTask: CreateTaskDto): Observable<Task> {
+    return this._http
+      .post<Task>(this._baseUrl, newTask)
+      .pipe(tap((task) => this._tasks.update((tasks) => [...tasks, task])));
+  }
+
+  toggleTask(taskId: string): void {
+    const task = this._tasks().find((task) => task.id === taskId);
+    const url = `${this._baseUrl}/${taskId}`;
+    if (task) {
+      this._http
+        .patch<Task>(url, { completed: !task.completed })
+        .pipe(
+          tap((_) => {
+            this._tasks.update((tasks) =>
+              tasks.map((currentTask) =>
+                currentTask.id === taskId ? { ...task, completed: !task.completed } : currentTask,
+              ),
+            );
+          }),
+          catchError(() => {
+            this._error.set('An error occurred in toggle task');
+            return of(null);
+          }),
+        )
+        .subscribe();
+    }
+  }
+
+  deleteTask(taskId: string): void {
+    const url = `${this._baseUrl}/${taskId}`;
+    this._http
+      .delete(url)
+      .pipe(
+        tap((_) => {
+          this._tasks.update((tasks) => tasks.filter((currentTask) => currentTask.id !== taskId));
+        }),
+        catchError(() => {
+          this._error.set('An error occurred in delete task');
+          return of(null);
+        }),
+      )
+      .subscribe();
+  }
+
+  getTaskById(taskId: string): Observable<Task> {
+    const url = `${this._baseUrl}/${taskId}`;
+    return this._http.get<Task>(url);
   }
 }
