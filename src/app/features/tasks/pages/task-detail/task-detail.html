@@ -1,1 +1,17 @@
-<p>task-detail works!</p>
+<p class="title"><mat-icon routerLink="/tasks">arrow_back</mat-icon>Task Detail</p>
+
+@if (taskResource.hasValue()) {
+  <section class="task-container">
+    @let task = taskResource.value();
+    <p>Title: {{ task.title }}</p>
+    <p>Description: {{ task.description }}</p>
+    <p>Completed: {{ task.completed ? 'Completed' : 'Not completed' }}</p>
+    <p>Due date: {{ task.dueDate | date }}</p>
+    <p>Created at: {{ task.createdAt | date }}</p>
+    <p>Priority: {{ task.priority | priorityLabel }}</p>
+  </section>
+}
+
+@if (taskResource.isLoading()) {
+  <mat-progress-spinner />
+}
