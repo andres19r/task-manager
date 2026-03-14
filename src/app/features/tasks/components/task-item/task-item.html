@@ -1,1 +1,31 @@
-<p>task-item works!</p>
+<mat-card [class.completed]="task().completed" class="task-item" appearance="outlined">
+  <mat-card-header>
+    <mat-card-title>
+      <p class="task-item__title">
+        <span>
+          {{ task().title }}
+        </span>
+        <mat-icon [routerLink]="['/tasks', task().id]">open_in_new</mat-icon>
+      </p>
+    </mat-card-title>
+    <mat-card-subtitle>
+      <p>
+        {{ task().priority | priorityLabel }}
+      </p>
+      <p>Fecha de creación: {{ task().createdAt | date }}</p>
+      <p>Fecha de vencimiento: {{ task().dueDate | date }}</p>
+    </mat-card-subtitle>
+  </mat-card-header>
+  @if (task().description) {
+    <mat-card-content>
+      <p>{{ task().description }}</p>
+    </mat-card-content>
+  }
+
+  <mat-card-actions>
+    <button matButton="filled" (click)="onToggleTask()">
+      {{ task().completed ? 'Deshacer' : 'Hecha' }}
+    </button>
+    <button class="delete-btn" matButton="filled" (click)="onDeleteTask()">Eliminar</button>
+  </mat-card-actions>
+</mat-card>

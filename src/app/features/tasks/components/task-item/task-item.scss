@@ -1,0 +1,37 @@
+@use '@angular/material' as mat;
+
+.task-item {
+  max-width: 300px;
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    mat-icon {
+      color: blue;
+      cursor: pointer;
+    }
+  }
+}
+
+.task-item.completed {
+  opacity: 0.6;
+  border-left: 4px solid #22c55e;
+}
+
+.task-item.completed .task-item__title > span {
+  text-decoration: line-through;
+}
+
+button {
+  margin-right: 5px;
+}
+
+.delete-btn {
+  @include mat.button-overrides(
+    (
+      filled-container-color: red,
+    )
+  );
+}

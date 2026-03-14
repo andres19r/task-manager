@@ -1,1 +1,9 @@
-<p>task-stats works!</p>
+<section class="stats-container">
+  <h3>Total: {{ total() }}</h3>
+  <h3>Pending: {{ pending() }}</h3>
+  <h3>Completed: {{ completed() }}</h3>
+</section>
+
+<p class="progress-bar">
+  Percentage completed: <mat-progress-bar mode="determinate" [value]="progressPercentage()" />
+</p>

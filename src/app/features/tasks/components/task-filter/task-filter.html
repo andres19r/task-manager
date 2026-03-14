@@ -1,1 +1,23 @@
-<p>task-filter works!</p>
+<section class="filter-container">
+  <h3>Status:</h3>
+  @for (status of statusOptions; track status.value) {
+    <button
+      (click)="statusChanged.emit(status.value)"
+      [matButton]="statusFilter() === status.value ? 'filled' : 'outlined'"
+    >
+      {{ status.label }}
+    </button>
+  }
+</section>
+
+<section class="filter-container">
+  <h3>Priority:</h3>
+  @for (priority of priorityOptions; track priority.value) {
+    <button
+      (click)="priorityChanged.emit(priority.value)"
+      [matButton]="priorityFilter() === priority.value ? 'filled' : 'outlined'"
+    >
+      {{ priority.label }}
+    </button>
+  }
+</section>
