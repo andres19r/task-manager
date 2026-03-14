@@ -1,0 +1,56 @@
+{
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Configurar proyecto Angular",
+      "description": "Crear estructura base con standalone components",
+      "priority": "high",
+      "dueDate": "2026-03-20",
+      "completed": true,
+      "createdAt": "2026-03-10T10:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "title": "Implementar formulario reactivo",
+      "description": "Form con validaciones custom para creación de tareas",
+      "priority": "high",
+      "dueDate": "2026-03-25",
+      "completed": false,
+      "createdAt": "2026-03-10T11:00:00.000Z"
+    },
+    {
+      "id": "3",
+      "title": "Agregar filtros por estado",
+      "priority": "medium",
+      "dueDate": "2026-03-28",
+      "completed": false,
+      "createdAt": "2026-03-11T09:00:00.000Z"
+    },
+    {
+      "id": "4",
+      "title": "Diseñar componente de estadísticas",
+      "description": "Barra de progreso con contadores reactivos",
+      "priority": "low",
+      "dueDate": "2026-04-01",
+      "completed": false,
+      "createdAt": "2026-03-11T14:00:00.000Z"
+    },
+    {
+      "id": "5",
+      "title": "Escribir tests unitarios",
+      "description": "Tests para el servicio y al menos un componente",
+      "priority": "medium",
+      "dueDate": "2026-04-05",
+      "completed": false,
+      "createdAt": "2026-03-12T08:00:00.000Z"
+    },
+    {
+      "id": "6",
+      "title": "Revisar accesibilidad",
+      "priority": "low",
+      "dueDate": "2026-03-15",
+      "completed": true,
+      "createdAt": "2026-03-08T10:00:00.000Z"
+    }
+  ]
+}
