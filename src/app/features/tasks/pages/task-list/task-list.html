@@ -1,1 +1,34 @@
-<p>task-list works!</p>
+<app-task-stats [total]="totalCount()" [pending]="pendingCount()" [completed]="completedCount()" />
+
+<app-task-filter
+  [statusFilter]="statusFilter()"
+  [priorityFilter]="priorityFilter()"
+  (statusChanged)="onStatusChange($event)"
+  (priorityChanged)="onPriorityChange($event)"
+/>
+
+<section class="tasks-container">
+  <div class="tasks-container__form">
+    <app-task-form (handleSubmit)="onTaskCreated($event)" />
+  </div>
+  <div class="tasks-container__list">
+    @if (loading()) {
+      <mat-spinner />
+    }
+    @if (!loading() && error()) {
+      <p>{{ error() }}</p>
+      <button (click)="retryLoadTasks()" matButton="filled">Retry</button>
+    }
+    @if (!loading() && !error()) {
+      @for (task of filteredTasks(); track task.id) {
+        <app-task-item
+          (handleDelete)="onDelete($event)"
+          (handleToggle)="onToggle($event)"
+          [task]="task"
+        />
+      } @empty {
+        <p>No tasks yet</p>
+      }
+    }
+  </div>
+</section>

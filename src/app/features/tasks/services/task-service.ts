@@ -10,7 +10,7 @@ export class TaskService {
   private _http = inject(HttpClient);
   private _baseUrl = 'http://localhost:3000/tasks';
   private _tasks = signal<Task[]>([]);
-  private _loading = signal(false);
+  private _loading = signal<boolean>(false);
   private _error = signal<string | null>(null);
   private _statusFilter = signal<TaskFilter>('all');
   private _priorityFilter = signal<TaskPriority | 'all'>('all');
@@ -45,7 +45,7 @@ export class TaskService {
     this._statusFilter.set(newStatus);
   }
 
-  changePriorityFilter(newPriority: TaskPriority): void {
+  changePriorityFilter(newPriority: TaskPriority | 'all'): void {
     this._priorityFilter.set(newPriority);
   }
 

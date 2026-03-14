@@ -1,0 +1,13 @@
+.tasks-container {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 50px;
+
+  &__list {
+    width: 100%;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+}
